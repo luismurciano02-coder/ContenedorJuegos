@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Api index{% endblock %}
+
+{% block body %}
+    <h1>Api index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Genero</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for api in apis %}
+            <tr>
+                <td>{{ api.id }}</td>
+                <td>{{ api.nombre }}</td>
+                <td>{{ api.genero }}</td>
+                <td>
+                    <a href="{{ path('app_api_show', {'id': api.id}) }}">show</a>
+                    <a href="{{ path('app_api_edit', {'id': api.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_api_new') }}">Create new</a>
+{% endblock %}
